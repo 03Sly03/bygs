@@ -46,7 +46,7 @@ Arborescence obtenue, sur le modèle de vos autres applications :
 ```
 
 Aucun fichier `.env` n'est nécessaire : le domaine (`bygs.fr`), le réseau (`traefik-net`),
-l'entrypoint (`websecure`) et le certresolver (`letsencrypt`) sont déjà dans
+l'entrypoint (`websecure`) et le certresolver (`myresolver`) sont déjà dans
 `docker-compose.yml`. Le `.env` ne sert qu'à surcharger une valeur, par exemple si vos noms
 d'entrypoint ou de resolver dans `traefik.yml` sont différents (voir `.env.example`).
 

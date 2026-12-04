@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.bygs.rule=Host(`${DOMAIN:-bygs.fr}`)"
       - "traefik.http.routers.bygs.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}"
       - "traefik.http.routers.bygs.tls=true"
-      - "traefik.http.routers.bygs.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}"
+      - "traefik.http.routers.bygs.tls.certresolver=${TRAEFIK_CERTRESOLVER:-myresolver}"
       - "traefik.http.routers.bygs.middlewares=bygs-headers"
       - "traefik.http.services.bygs.loadbalancer.server.port=8080"
 
