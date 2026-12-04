@@ -1,6 +1,6 @@
 #!/bin/sh
 # Mise à jour du site sur le serveur : récupère le code, reconstruit, redémarre.
-# Usage (depuis le dossier du dépôt) : sh deploy.sh
+# Usage : cd /opt/apps/bygs && sh deploy.sh
 set -eu
 
 cd "$(dirname "$0")"

@@ -30,9 +30,19 @@ Prérequis : Docker + Docker Compose v2, Traefik déjà en service sur le résea
 et le DNS de `bygs.fr` (enregistrement A, et AAAA si IPv6) qui pointe vers votre IP publique.
 
 ```bash
+cd /opt/apps
 git clone <URL de votre dépôt> bygs
 cd bygs
 docker compose up -d --build
+```
+
+Arborescence obtenue, sur le modèle de vos autres applications :
+
+```
+/opt/apps/bygs/
+├── docker-compose.yml
+├── deploy.sh
+└── frontend/
 ```
 
 Aucun fichier `.env` n'est nécessaire : le domaine (`bygs.fr`), le réseau (`traefik-net`),
@@ -48,7 +58,7 @@ d'entrypoint ou de resolver dans `traefik.yml` sont différents (voir `.env.exam
 Après chaque `git push` depuis votre PC, sur le serveur :
 
 ```bash
-cd bygs
+cd /opt/apps/bygs
 sh deploy.sh
 ```
 
