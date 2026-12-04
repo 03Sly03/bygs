@@ -1,0 +1,171 @@
+.home {
+  position: relative;
+  min-height: calc(100vh - var(--header-h));
+  padding-block: clamp(48px, 7vw, 88px);
+  background:
+    radial-gradient(900px 420px at 85% 0%, rgba(27, 79, 181, 0.08), transparent 70%),
+    linear-gradient(180deg, var(--blue-50), var(--white) 70%);
+  overflow: hidden;
+}
+
+.home__intro {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.home__intro .lead {
+  margin-top: 20px;
+}
+
+.home__question {
+  margin: clamp(40px, 6vw, 64px) 0 24px;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.home__choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+.choice-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 4vw, 40px);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.choice-card:hover {
+  transform: translateY(-4px);
+}
+
+.choice-card__label {
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.choice-card__text {
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.choice-card__list {
+  margin: 24px 0 32px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.choice-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  font-weight: 600;
+}
+
+.choice-card__cta app-icon {
+  font-size: 1.15rem;
+  transition: transform 0.25s;
+}
+
+.choice-card:hover .choice-card__cta app-icon {
+  transform: translateX(4px);
+}
+
+/* Entreprise : blanc */
+.choice-card--light {
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.choice-card--light:hover {
+  border-color: var(--navy-800);
+}
+
+.choice-card--light .choice-card__text {
+  color: var(--ink-soft);
+}
+
+.choice-card--light .choice-card__cta {
+  color: var(--navy-800);
+}
+
+/* Professionnel : bleu */
+.choice-card--dark {
+  position: relative;
+  background:
+    radial-gradient(500px 260px at 100% 0%, rgba(27, 79, 181, 0.55), transparent 70%),
+    var(--navy-900);
+  color: var(--white);
+  border: 1px solid var(--navy-800);
+  box-shadow: 0 20px 40px -18px rgba(8, 22, 54, 0.55);
+}
+
+.choice-card--dark:hover {
+  border-color: var(--gold-500);
+}
+
+.choice-card--dark .icon-badge {
+  background: rgba(242, 192, 70, 0.14);
+  color: var(--gold-400);
+}
+
+.choice-card--dark .choice-card__text {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.choice-card--dark .check-list app-icon {
+  color: var(--gold-400);
+}
+
+.choice-card--dark .choice-card__cta {
+  color: var(--gold-400);
+}
+
+/* Faits clés */
+.home__facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 32px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.home__facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home__facts app-icon {
+  font-size: 1.15rem;
+  color: var(--gold-700);
+}
+
+@media (max-width: 760px) {
+  .home__choices {
+    grid-template-columns: 1fr;
+  }
+
+  .home__intro h1 br {
+    display: none;
+  }
+}

@@ -1,0 +1,204 @@
+:host {
+  display: block;
+}
+
+/* Hero ------------------------------------------------------------------- */
+
+.hero {
+  padding-block: clamp(56px, 8vw, 112px);
+  background:
+    radial-gradient(700px 380px at 90% 10%, rgba(27, 79, 181, 0.55), transparent 70%),
+    radial-gradient(500px 300px at 0% 100%, rgba(220, 164, 31, 0.1), transparent 70%),
+    var(--navy-900);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: clamp(32px, 6vw, 72px);
+  align-items: center;
+}
+
+.accent {
+  color: var(--gold-400);
+}
+
+.hero__lead {
+  margin-top: 20px;
+  max-width: 620px;
+}
+
+.hero__promises {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero__promises li {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 22px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero__promises app-icon {
+  flex: none;
+  font-size: 24px;
+  color: var(--gold-400);
+}
+
+.hero__promises strong {
+  color: var(--white);
+}
+
+/* Situation -------------------------------------------------------------- */
+
+.situation__switch {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 40px;
+  padding: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+.situation__switch button {
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.93rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.situation__switch button:hover {
+  color: var(--white);
+}
+
+.situation__switch button.is-active {
+  background: var(--gold-500);
+  color: var(--navy-950);
+}
+
+.situation__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 72px);
+  align-items: start;
+}
+
+.situation__intro {
+  margin-top: 16px;
+}
+
+.situation__points {
+  padding: 32px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  gap: 18px;
+  font-weight: 500;
+}
+
+/* Critères --------------------------------------------------------------- */
+
+.criteres {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.critere {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 24px 20px;
+  border-top: 2px solid var(--gold-500);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.critere app-icon {
+  font-size: 26px;
+  color: var(--gold-400);
+}
+
+.critere strong {
+  font-size: 1.02rem;
+}
+
+.critere span {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Contact ---------------------------------------------------------------- */
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+
+.contact__intro .lead {
+  margin-top: 16px;
+}
+
+.contact__list {
+  margin-top: 28px;
+  font-weight: 500;
+}
+
+.contact__switch {
+  margin-top: 32px;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.contact__switch a {
+  font-weight: 600;
+  color: var(--gold-400);
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1000px) {
+  .criteres {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .hero__grid,
+  .situation__content,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .situation__switch {
+    display: flex;
+  }
+
+  .situation__switch button {
+    flex: 1;
+    padding-inline: 12px;
+  }
+}

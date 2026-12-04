@@ -1,0 +1,147 @@
+<!-- Hero -->
+<section class="hero">
+  <div class="container hero__grid">
+    <div>
+      <p class="eyebrow">Espace entreprises</p>
+      <h1>Recrutez les talents qui ne sont pas sur le marché.</h1>
+      <p class="lead hero__lead">
+        Chefs de chantier, chargés d'affaires, électriciens CFO/CFA, conducteurs de travaux :
+        les meilleurs profils sont déjà en poste. Nous allons les chercher pour vous,
+        par approche directe.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--primary" routerLink="/entreprises" fragment="contact">
+          Confier un recrutement <app-icon name="arrow" />
+        </a>
+        <a class="btn btn--ghost" routerLink="/entreprises" fragment="methode">Notre méthode</a>
+      </div>
+    </div>
+
+    <aside class="hero__card" aria-label="Le modèle en bref">
+      <p class="hero__card-title">Le modèle en bref</p>
+      <dl class="hero__facts">
+        <div>
+          <dt>0 €</dt>
+          <dd>d'engagement : honoraires uniquement à l'embauche</dd>
+        </div>
+        <div>
+          <dt>CDI &amp; CDD</dt>
+          <dd>le salarié est embauché directement par votre entreprise</dd>
+        </div>
+        <div>
+          <dt>ETAM &amp; cadres</dt>
+          <dd>génie électrique et BTP, du terrain à l'encadrement</dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- Atouts -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Pourquoi BYGS</p>
+      <h2>Un recrutement ciblé, sans risque financier</h2>
+      <p>
+        Dans nos métiers, la majorité des profils qualifiés ne cherchent pas activement.
+        Notre rôle : les trouver, les convaincre et sécuriser leur arrivée chez vous.
+      </p>
+    </div>
+    <div class="grid grid--4">
+      @for (atout of atouts; track atout.titre) {
+        <article class="card">
+          <span class="icon-badge"><app-icon [name]="atout.icon" /></span>
+          <h3>{{ atout.titre }}</h3>
+          <p>{{ atout.texte }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Méthode -->
+<section class="section section--tinted" id="methode">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Notre méthode</p>
+      <h2>Cinq étapes, un seul interlocuteur</h2>
+    </div>
+    <app-steps [etapes]="etapes" />
+  </div>
+</section>
+
+<!-- Métiers -->
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow">Nos spécialités</p>
+      <h2>Les métiers que nous recrutons</h2>
+      <p>Deux univers techniques que nous connaissons de l'intérieur.</p>
+    </div>
+    <app-metiers />
+  </div>
+</section>
+
+<!-- Modèle économique -->
+<section class="section section--tinted">
+  <div class="container modele">
+    <div>
+      <p class="eyebrow">Honoraires</p>
+      <h2>Vous ne payez que le résultat</h2>
+      <p class="lead modele__lead">
+        Nos honoraires correspondent à un pourcentage de la rémunération brute annuelle du
+        candidat recruté. Le taux est fixé avec vous avant le lancement de la mission et
+        n'est facturé qu'à l'embauche.
+      </p>
+      <p class="modele__formule">
+        <span>Pas d'embauche</span>
+        <app-icon name="arrow" />
+        <strong>pas de facture</strong>
+      </p>
+    </div>
+    <div class="card modele__card">
+      <h3>Nos engagements</h3>
+      <ul class="check-list">
+        @for (engagement of engagements; track engagement) {
+          <li><app-icon name="check" /><span>{{ engagement }}</span></li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow">Questions fréquentes</p>
+      <h2>Vous vous demandez peut-être…</h2>
+    </div>
+    <app-faq [questions]="faq" />
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section section--tinted" id="contact">
+  <div class="container contact">
+    <div class="contact__intro">
+      <p class="eyebrow">Contact</p>
+      <h2>Parlons de votre recrutement</h2>
+      <p class="lead">
+        Décrivez votre besoin en quelques lignes : nous vous rappelons pour en discuter,
+        sans engagement.
+      </p>
+      <ul class="check-list contact__list">
+        <li><app-icon name="check" /><span>Premier échange gratuit et sans engagement</span></li>
+        <li><app-icon name="check" /><span>Honoraires uniquement au succès</span></li>
+        <li><app-icon name="check" /><span>Vos informations restent confidentielles</span></li>
+      </ul>
+      <p class="contact__switch">
+        Vous êtes candidat ?
+        <a routerLink="/professionnels">Découvrez l'espace professionnels</a>
+      </p>
+    </div>
+    <app-contact-form audience="entreprise" />
+  </div>
+</section>

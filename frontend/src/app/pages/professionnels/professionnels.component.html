@@ -1,0 +1,150 @@
+<!-- Hero -->
+<section class="hero">
+  <div class="container hero__grid">
+    <div>
+      <p class="eyebrow">Espace professionnels</p>
+      <h1>Votre prochaine étape, <span class="accent">en toute discrétion.</span></h1>
+      <p class="lead hero__lead">
+        Électricien, chef de chantier, chargé d'affaires, conducteur de travaux, ingénieur…
+        En poste ou disponible, nous vous présentons des opportunités en CDI et en CDD
+        qui correspondent vraiment à votre projet.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--gold" routerLink="/professionnels" fragment="contact">
+          Être recontacté <app-icon name="arrow" />
+        </a>
+        <a class="btn btn--ghost-light" routerLink="/professionnels" fragment="parcours">Comment ça marche</a>
+      </div>
+    </div>
+
+    <ul class="hero__promises" aria-label="Nos engagements">
+      <li><app-icon name="gift" /><span><strong>100 % gratuit</strong> pour vous</span></li>
+      <li><app-icon name="lock" /><span><strong>100 % confidentiel</strong> vis-à-vis de votre employeur</span></li>
+      <li><app-icon name="file" /><span><strong>CDI &amp; CDD</strong> en génie électrique et BTP</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Situation -->
+<section class="section section--tinted">
+  <div class="container situation">
+    <div class="situation__switch" role="group" aria-label="Votre situation">
+      <button type="button" [attr.aria-pressed]="situation() === 'en-poste'"
+              [class.is-active]="situation() === 'en-poste'" (click)="situation.set('en-poste')">
+        Je suis en poste
+      </button>
+      <button type="button" [attr.aria-pressed]="situation() === 'disponible'"
+              [class.is-active]="situation() === 'disponible'" (click)="situation.set('disponible')">
+        Je suis disponible
+      </button>
+    </div>
+
+    <div class="situation__content" aria-live="polite">
+      <div>
+        <h2>{{ contenuSituation().titre }}</h2>
+        <p class="lead situation__intro">{{ contenuSituation().intro }}</p>
+      </div>
+      <ul class="check-list situation__points">
+        @for (point of contenuSituation().points; track point) {
+          <li><app-icon name="check" /><span>{{ point }}</span></li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Engagements -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Nos engagements</p>
+      <h2>Un accompagnement à vos côtés, pas à la place de vos choix</h2>
+    </div>
+    <div class="grid grid--4">
+      @for (engagement of engagements; track engagement.titre) {
+        <article class="card">
+          <span class="icon-badge"><app-icon [name]="engagement.icon" /></span>
+          <h3>{{ engagement.titre }}</h3>
+          <p>{{ engagement.texte }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Parcours -->
+<section class="section section--tinted" id="parcours">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Comment ça marche</p>
+      <h2>Du premier appel à votre prise de poste</h2>
+    </div>
+    <app-steps [etapes]="etapes" />
+  </div>
+</section>
+
+<!-- Critères -->
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow">Ce qui compte pour vous</p>
+      <h2>Un poste meilleur, pas seulement différent</h2>
+      <p>Nous étudions chaque opportunité avec vous, sur tous les critères qui font un bon poste.</p>
+    </div>
+    <ul class="criteres">
+      @for (critere of criteres; track critere.titre) {
+        <li class="critere">
+          <app-icon [name]="critere.icon" />
+          <strong>{{ critere.titre }}</strong>
+          <span>{{ critere.texte }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- Métiers -->
+<section class="section section--tinted">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow">Vos métiers</p>
+      <h2>Les profils que nous accompagnons</h2>
+    </div>
+    <app-metiers />
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow">Questions fréquentes</p>
+      <h2>Vos questions, nos réponses</h2>
+    </div>
+    <app-faq [questions]="faq" />
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section section--tinted" id="contact">
+  <div class="container contact">
+    <div class="contact__intro">
+      <p class="eyebrow">Contact</p>
+      <h2>Parlons de votre projet, en toute confidentialité</h2>
+      <p class="lead">
+        Laissez-nous vos coordonnées et le meilleur moment pour vous joindre.
+        Nous vous rappelons, discrètement.
+      </p>
+      <ul class="check-list contact__list">
+        <li><app-icon name="check" /><span>Pas besoin de CV pour commencer</span></li>
+        <li><app-icon name="check" /><span>Aucune candidature envoyée sans votre accord</span></li>
+        <li><app-icon name="check" /><span>Gratuit, sans engagement</span></li>
+      </ul>
+      <p class="contact__switch">
+        Vous recrutez ?
+        <a routerLink="/entreprises">Découvrez l'espace entreprises</a>
+      </p>
+    </div>
+    <app-contact-form audience="professionnel" />
+  </div>
+</section>

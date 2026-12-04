@@ -1,0 +1,11 @@
+<div class="faq">
+  @for (item of questions(); track item.question) {
+    <details class="faq__item">
+      <summary class="faq__q">
+        <span>{{ item.question }}</span>
+        <span class="faq__toggle" aria-hidden="true"></span>
+      </summary>
+      <p class="faq__a">{{ item.reponse }}</p>
+    </details>
+  }
+</div>

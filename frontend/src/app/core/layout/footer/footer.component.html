@@ -1,0 +1,32 @@
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <img src="images/bygs-banner-dark.webp" alt="BYGS" width="900" height="182" loading="lazy">
+      <p>{{ site.activite }}.<br>Approche directe — placement en CDI et CDD — honoraires au succès.</p>
+    </div>
+
+    <nav class="footer__col" aria-label="Plan du site">
+      <h2 class="footer__title">Navigation</h2>
+      <a routerLink="/">Accueil</a>
+      <a routerLink="/entreprises">Entreprises</a>
+      <a routerLink="/professionnels">Professionnels</a>
+    </nav>
+
+    <div class="footer__col">
+      <h2 class="footer__title">Contact</h2>
+      <a routerLink="/entreprises" fragment="contact">Confier un recrutement</a>
+      <a routerLink="/professionnels" fragment="contact">Être recontacté</a>
+      @if (site.email) {
+        <a [href]="'mailto:' + site.email">{{ site.email }}</a>
+      }
+      @if (site.telephone) {
+        <span>{{ site.telephone }}</span>
+      }
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <span>© {{ annee }} {{ site.marque }}. Tous droits réservés.</span>
+    <span>Mentions légales et politique de confidentialité : à venir.</span>
+  </div>
+</footer>

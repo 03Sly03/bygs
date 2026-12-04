@@ -1,0 +1,80 @@
+.steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+/* Ligne de liaison entre les pastilles (desktop) */
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: 56px;
+  right: -20px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-500), transparent);
+  opacity: 0.55;
+}
+
+.step__num {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--navy-800);
+  color: var(--gold-400);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.step__title {
+  margin-bottom: 6px;
+}
+
+.step__text {
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+}
+
+:host-context(.theme-dark) .step__num {
+  background: var(--gold-500);
+  color: var(--navy-950);
+}
+
+:host-context(.theme-dark) .step__text {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (max-width: 860px) {
+  .steps {
+    grid-auto-flow: row;
+    gap: 22px;
+  }
+
+  .step {
+    grid-template-columns: 44px 1fr;
+  }
+
+  .step:not(:last-child)::after {
+    top: 52px;
+    bottom: -18px;
+    left: 21px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(180deg, var(--gold-500), transparent);
+  }
+}

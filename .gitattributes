@@ -1,0 +1,11 @@
+# Fins de ligne normalisées (le dépôt est édité sous Windows, déployé sous Linux)
+* text=auto
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.conf text eol=lf
+*.yml text eol=lf
+.env.example text eol=lf
+
+*.png binary
+*.webp binary
+*.jpg binary

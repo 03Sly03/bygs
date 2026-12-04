@@ -1,0 +1,395 @@
+/* ==========================================================================
+   BYGS — Charte graphique
+   Couleurs issues du logo : bleu nuit (lettrage), bleu électrique (halo),
+   or (éclair). Entreprises = fond blanc ; Professionnels = fond bleu nuit.
+   ========================================================================== */
+
+:root {
+  /* Bleus */
+  --navy-950: #050f2b;
+  --navy-900: #081636;
+  --navy-800: #0b2152;
+  --navy-700: #123172;
+  --blue-600: #1b4fb5;
+  --blue-100: #e6edfa;
+  --blue-50: #f4f7fd;
+
+  /* Or (éclair du logo) */
+  --gold-400: #f2c046;
+  --gold-500: #dca41f;
+  --gold-700: #8a6106; /* or lisible sur fond blanc (contraste AA) */
+
+  /* Neutres */
+  --ink: #0b1633;
+  --ink-soft: #4b5775;
+  --line: #e2e7f1;
+  --white: #ffffff;
+
+  /* Typo & formes */
+  --font: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 1px 2px rgba(8, 22, 54, 0.06);
+  --shadow: 0 10px 30px -12px rgba(8, 22, 54, 0.18);
+  --container: 1160px;
+  --header-h: 76px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+main:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* --- Accessibilité ------------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--navy-800);
+  color: var(--white);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Mise en page -------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.section {
+  padding-block: clamp(56px, 8vw, 96px);
+}
+
+.section--tinted {
+  background: var(--blue-50);
+}
+
+.section-head {
+  max-width: 680px;
+  margin-bottom: 44px;
+}
+
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-head p {
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-700);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 2px;
+  background: var(--gold-500);
+  border-radius: 2px;
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.grid--2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.grid--3 {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.grid--4 {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+/* --- Boutons ------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn app-icon {
+  font-size: 18px;
+}
+
+.btn--primary {
+  background: var(--navy-800);
+  color: var(--white);
+}
+
+.btn--primary:hover {
+  background: var(--navy-700);
+}
+
+.btn--gold {
+  background: var(--gold-500);
+  color: var(--navy-950);
+}
+
+.btn--gold:hover {
+  background: var(--gold-400);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--navy-800);
+}
+
+.btn--ghost:hover {
+  border-color: var(--navy-800);
+}
+
+.btn--ghost-light {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--white);
+}
+
+.btn--ghost-light:hover {
+  border-color: var(--white);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* --- Cartes -------------------------------------------------------------- */
+
+.card {
+  position: relative;
+  padding: 28px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.card h3 {
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.icon-badge {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: var(--blue-100);
+  color: var(--navy-800);
+}
+
+.icon-badge app-icon {
+  font-size: 24px;
+}
+
+.check-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.check-list app-icon {
+  flex: none;
+  margin-top: 3px;
+  font-size: 20px;
+  color: var(--gold-500);
+}
+
+/* ==========================================================================
+   Thème « Professionnels » : fond bleu nuit
+   ========================================================================== */
+
+.theme-dark {
+  background: var(--navy-900);
+  color: var(--white);
+}
+
+.theme-dark .eyebrow {
+  color: var(--gold-400);
+}
+
+.theme-dark .lead,
+.theme-dark .section-head p {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.theme-dark .section--tinted {
+  background: var(--navy-950);
+}
+
+.theme-dark .card {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+.theme-dark .card p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.theme-dark .icon-badge {
+  background: rgba(242, 192, 70, 0.12);
+  color: var(--gold-400);
+}
+
+.theme-dark .check-list app-icon {
+  color: var(--gold-400);
+}

@@ -1,0 +1,57 @@
+.metiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.metiers__head {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 22px;
+}
+
+.metiers__head .icon-badge {
+  flex: none;
+  margin: 0;
+}
+
+.metiers__head p {
+  margin-top: 4px;
+}
+
+.metiers__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.metiers__list li {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--blue-50);
+  border: 1px solid var(--line);
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: var(--navy-800);
+}
+
+.metiers__note {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+:host-context(.theme-dark) .metiers__list li {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+}
+
+:host-context(.theme-dark) .metiers__note {
+  color: rgba(255, 255, 255, 0.65);
+}

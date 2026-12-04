@@ -1,0 +1,16 @@
+<header class="header">
+  <div class="container header__inner">
+    <a routerLink="/" class="header__brand" aria-label="BYGS — retour à l'accueil">
+      <picture>
+        <source media="(max-width: 600px)" srcset="images/bygs-mark.webp">
+        <img src="images/bygs-banner.webp" alt="BYGS — Cabinet de recrutement et placement de personnel"
+             width="900" height="196">
+      </picture>
+    </a>
+
+    <nav class="header__nav" aria-label="Navigation principale">
+      <a routerLink="/entreprises" routerLinkActive="is-active" class="header__link">Entreprises</a>
+      <a routerLink="/professionnels" routerLinkActive="is-active" class="header__link header__link--pro">Professionnels</a>
+    </nav>
+  </div>
+</header>

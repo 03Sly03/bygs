@@ -1,0 +1,19 @@
+<div class="metiers">
+  @for (famille of familles; track famille.titre) {
+    <article class="card metiers__famille">
+      <header class="metiers__head">
+        <span class="icon-badge"><app-icon [name]="famille.icon" /></span>
+        <div>
+          <h3>{{ famille.titre }}</h3>
+          <p>{{ famille.perimetre }}</p>
+        </div>
+      </header>
+      <ul class="metiers__list">
+        @for (metier of famille.metiers; track metier) {
+          <li>{{ metier }}</li>
+        }
+      </ul>
+    </article>
+  }
+</div>
+<p class="metiers__note">Du compagnon expérimenté au cadre d'encadrement : ETAM et cadres, en CDI comme en CDD.</p>

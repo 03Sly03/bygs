@@ -1,0 +1,11 @@
+<ol class="steps">
+  @for (etape of etapes(); track etape.titre; let i = $index) {
+    <li class="step">
+      <span class="step__num">{{ i + 1 }}</span>
+      <div>
+        <h3 class="step__title">{{ etape.titre }}</h3>
+        <p class="step__text">{{ etape.texte }}</p>
+      </div>
+    </li>
+  }
+</ol>

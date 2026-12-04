@@ -1,0 +1,48 @@
+# BYGS — déploiement derrière Traefik
+# Domaine : bygs.fr — réseau Traefik : traefik-net.
+# Les valeurs ${VAR:-défaut} peuvent être surchargées par un fichier .env (facultatif).
+
+services:
+  frontend:
+    build: ./frontend
+    image: bygs-frontend:latest
+    container_name: bygs-frontend
+    restart: unless-stopped
+
+    # Durcissement du conteneur
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+    networks:
+      - traefik
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-net"
+
+      # Routeur HTTPS
+      - "traefik.http.routers.bygs.rule=Host(`${DOMAIN:-bygs.fr}`)"
+      - "traefik.http.routers.bygs.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}"
+      - "traefik.http.routers.bygs.tls=true"
+      - "traefik.http.routers.bygs.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}"
+      - "traefik.http.routers.bygs.middlewares=bygs-headers"
+      - "traefik.http.services.bygs.loadbalancer.server.port=8080"
+
+      # En-têtes de sécurité
+      - "traefik.http.middlewares.bygs-headers.headers.stsSeconds=31536000"
+      - "traefik.http.middlewares.bygs-headers.headers.stsIncludeSubdomains=true"
+      - "traefik.http.middlewares.bygs-headers.headers.contentTypeNosniff=true"
+      - "traefik.http.middlewares.bygs-headers.headers.frameDeny=true"
+      - "traefik.http.middlewares.bygs-headers.headers.referrerPolicy=strict-origin-when-cross-origin"
+      - "traefik.http.middlewares.bygs-headers.headers.permissionsPolicy=camera=(), microphone=(), geolocation=(), payment=()"
+      - "traefik.http.middlewares.bygs-headers.headers.contentSecurityPolicy=default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+
+networks:
+  traefik:
+    external: true
+    name: traefik-net

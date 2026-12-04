@@ -1,0 +1,153 @@
+@if (statut() === 'envoye') {
+  <div class="cf-done" role="status">
+    <span class="cf-done__icon" aria-hidden="true">✓</span>
+    <h3>Merci, votre demande est bien prise en compte.</h3>
+    @if (audience() === 'entreprise') {
+      <p>Nous revenons vers vous rapidement pour échanger sur votre besoin.</p>
+    } @else {
+      <p>Nous vous rappelons sur le créneau indiqué, en toute discrétion.</p>
+    }
+    <button type="button" class="btn btn--ghost" (click)="recommencer()">Envoyer une autre demande</button>
+  </div>
+} @else {
+  <form class="cf" [formGroup]="form" (ngSubmit)="envoyer()" novalidate>
+    <div class="cf__grid">
+      @if (audience() === 'entreprise') {
+        <div class="field">
+          <label for="cf-societe">Entreprise <span class="req">*</span></label>
+          <input id="cf-societe" type="text" formControlName="societe" autocomplete="organization"
+                 maxlength="120" [attr.aria-invalid]="erreur('societe')" aria-describedby="cf-societe-err">
+          @if (erreur('societe')) {
+            <p class="field__error" id="cf-societe-err">Indiquez le nom de votre entreprise.</p>
+          }
+        </div>
+      }
+
+      <div class="field">
+        <label for="cf-nom">Nom et prénom <span class="req">*</span></label>
+        <input id="cf-nom" type="text" formControlName="nom" autocomplete="name"
+               maxlength="100" [attr.aria-invalid]="erreur('nom')" aria-describedby="cf-nom-err">
+        @if (erreur('nom')) {
+          <p class="field__error" id="cf-nom-err">Indiquez votre nom.</p>
+        }
+      </div>
+
+      @if (audience() === 'entreprise') {
+        <div class="field">
+          <label for="cf-fonction">Votre fonction</label>
+          <input id="cf-fonction" type="text" formControlName="fonction" autocomplete="organization-title"
+                 maxlength="100" placeholder="Gérant, DRH, directeur travaux…">
+        </div>
+      }
+
+      <div class="field">
+        <label for="cf-email">E-mail{{ audience() === 'entreprise' ? ' professionnel' : '' }} <span class="req">*</span></label>
+        <input id="cf-email" type="email" formControlName="email" autocomplete="email"
+               maxlength="150" [attr.aria-invalid]="erreur('email')" aria-describedby="cf-email-err">
+        @if (erreur('email')) {
+          <p class="field__error" id="cf-email-err">Indiquez une adresse e-mail valide.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="cf-telephone">Téléphone <span class="req">*</span></label>
+        <input id="cf-telephone" type="tel" formControlName="telephone" autocomplete="tel"
+               maxlength="20" [attr.aria-invalid]="erreur('telephone')" aria-describedby="cf-telephone-err">
+        @if (erreur('telephone')) {
+          <p class="field__error" id="cf-telephone-err">Indiquez un numéro de téléphone valide.</p>
+        }
+      </div>
+
+      @if (audience() === 'entreprise') {
+        <div class="field">
+          <label for="cf-poste">Poste à pourvoir <span class="req">*</span></label>
+          <input id="cf-poste" type="text" formControlName="poste" maxlength="120"
+                 placeholder="Ex. chef de chantier électricité"
+                 [attr.aria-invalid]="erreur('poste')" aria-describedby="cf-poste-err">
+          @if (erreur('poste')) {
+            <p class="field__error" id="cf-poste-err">Précisez le poste recherché.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="cf-lieu">Lieu du poste</label>
+          <input id="cf-lieu" type="text" formControlName="lieu" maxlength="120" placeholder="Ville ou département">
+        </div>
+
+        <fieldset class="field field--full choice">
+          <legend>Type de contrat</legend>
+          <label class="choice__item"><input type="radio" formControlName="contrat" value="CDI"><span>CDI</span></label>
+          <label class="choice__item"><input type="radio" formControlName="contrat" value="CDD"><span>CDD</span></label>
+        </fieldset>
+      } @else {
+        <div class="field">
+          <label for="cf-metier">Votre métier <span class="req">*</span></label>
+          <input id="cf-metier" type="text" formControlName="metier" maxlength="120"
+                 placeholder="Ex. chargé d'affaires électricité"
+                 [attr.aria-invalid]="erreur('metier')" aria-describedby="cf-metier-err">
+          @if (erreur('metier')) {
+            <p class="field__error" id="cf-metier-err">Indiquez votre métier actuel ou visé.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="cf-region">Secteur géographique</label>
+          <input id="cf-region" type="text" formControlName="region" maxlength="120" placeholder="Ville, département ou région">
+        </div>
+
+        <fieldset class="field field--full choice">
+          <legend>Votre situation</legend>
+          <label class="choice__item"><input type="radio" formControlName="situation" value="en-poste"><span>En poste</span></label>
+          <label class="choice__item"><input type="radio" formControlName="situation" value="disponible"><span>Disponible</span></label>
+        </fieldset>
+
+        <fieldset class="field field--full choice">
+          <legend>Meilleur moment pour vous rappeler</legend>
+          <label class="choice__item"><input type="radio" formControlName="creneau" value="matin"><span>Avant 9 h</span></label>
+          <label class="choice__item"><input type="radio" formControlName="creneau" value="midi"><span>Pause déjeuner</span></label>
+          <label class="choice__item"><input type="radio" formControlName="creneau" value="soir"><span>Après 18 h</span></label>
+          <label class="choice__item"><input type="radio" formControlName="creneau" value="indifferent"><span>Peu importe</span></label>
+        </fieldset>
+      }
+
+      <div class="field field--full">
+        <label for="cf-message">{{ audience() === 'entreprise' ? 'Votre besoin en quelques mots' : 'Votre projet en quelques mots' }}</label>
+        <textarea id="cf-message" formControlName="message" rows="4" maxlength="2000"
+                  [attr.aria-invalid]="erreur('message')"></textarea>
+      </div>
+
+      <!-- Champ piège anti-robot : masqué aux humains et aux lecteurs d'écran -->
+      <div class="cf__trap" aria-hidden="true">
+        <label for="cf-site">Ne pas remplir</label>
+        <input id="cf-site" type="text" formControlName="siteWeb" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="field field--full">
+        <label class="consent">
+          <input type="checkbox" formControlName="consentement"
+                 [attr.aria-invalid]="erreur('consentement')" aria-describedby="cf-consent-err">
+          <span>
+            J'accepte que les informations saisies soient utilisées uniquement pour me recontacter
+            dans le cadre de ma demande. Elles ne sont jamais cédées à des tiers et je peux en demander
+            la suppression à tout moment. <span class="req">*</span>
+          </span>
+        </label>
+        @if (erreur('consentement')) {
+          <p class="field__error" id="cf-consent-err">Votre accord est nécessaire pour traiter la demande.</p>
+        }
+      </div>
+    </div>
+
+    <div class="cf__footer">
+      <p class="cf__mention"><span class="req">*</span> Champs obligatoires</p>
+      <button type="submit" class="btn" [class.btn--primary]="audience() === 'entreprise'"
+              [class.btn--gold]="audience() === 'professionnel'" [disabled]="statut() === 'envoi'">
+        {{ statut() === 'envoi' ? 'Envoi…' : (audience() === 'entreprise' ? 'Envoyer ma demande' : 'Être recontacté') }}
+      </button>
+    </div>
+
+    @if (statut() === 'erreur') {
+      <p class="field__error cf__global-error" role="alert">L'envoi a échoué. Merci de réessayer dans quelques instants.</p>
+    }
+  </form>
+}
